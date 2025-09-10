@@ -1,5 +1,5 @@
 // Shared types
-export type ModelType = 'regression' | 'classification';
+export type ModelType = 'regression' | 'classification' | 'deep-learning';
 export type ApiError = { error: string };
 
 // /ml/models/*

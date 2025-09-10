@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Rocket, TestTube, Lightbulb, Download, Loader2 } from 'lucide-react';
+import { notFound } from 'next/navigation';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,11 +18,19 @@ import { Textarea } from '@/components/ui/textarea';
 import FileUpload from '@/components/ml/file-upload';
 import api from '@/lib/api';
 
-export default function MlModelTypePage({ params }: { params: { modelType: ModelType }}) {
+const validModelTypes: ModelType[] = ['regression', 'classification'];
+
+export default function MlModelTypePage({ params }: { params: { modelType: string }}) {
+  const modelTypeParam = params.modelType as ModelType;
+
+  if (!validModelTypes.includes(modelTypeParam)) {
+    notFound();
+  }
+
   const [file, setFile] = useState<File | null>(null);
   const [columns, setColumns] = useState<string[]>([]);
   const [targetColumn, setTargetColumn] = useState<string>('');
-  const [modelType, setModelType] = useState<ModelType>(params.modelType || 'regression');
+  const [modelType, setModelType] = useState<ModelType>(modelTypeParam);
   const [selectedModel, setSelectedModel] = useState<string>('');
   const [trainResults, setTrainResults] = useState<TrainResponse | null>(null);
   const [testJson, setTestJson] = useState('[\n  {\n    "feature1": 0,\n    "feature2": 0\n  }\n]');

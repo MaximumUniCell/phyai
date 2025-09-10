@@ -22,12 +22,12 @@ const modelTypes = [
   },
   {
     name: 'Deep Learning',
-    description: 'Coming soon! Unlock the power of neural networks for complex tasks like image recognition and natural language processing.',
-    link: '#',
-    icon: <BrainCircuit className="h-8 w-8 text-muted-foreground" />,
+    description: 'Unlock the power of neural networks for complex tasks like image recognition and natural language processing.',
+    link: '/ml/deep-learning',
+    icon: <BrainCircuit className="h-8 w-8 text-primary" />,
     image: 'https://picsum.photos/seed/neural-network/600/400',
     imageHint: 'neural network',
-    disabled: true
+    disabled: false
   },
 ];
 
