@@ -197,7 +197,7 @@ export default function MlModelTypePage() {
                     </div>
                     <div>
                       <Label htmlFor="target-select">Target Column</Label>
-                      <Select value={targetColumn} onValueChange={setTargetColumn}>
+                      <Select value={targetColumn} onValueChange={setTargetColumn} disabled={columnsMutation.isPending || columns.length === 0}>
                         <SelectTrigger id="target-select" disabled={columnsMutation.isPending || columns.length === 0}>
                            <SelectValue placeholder={columnsMutation.isPending ? "Loading columns..." : "Select target"} />
                         </SelectTrigger>
