@@ -8,6 +8,7 @@ import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
+import { ThemeToggle } from './theme-toggle';
 
 const navLinks = [
   { href: '/ml', label: 'ML Lab' },
@@ -77,7 +78,7 @@ export default function Header() {
         </div>
         
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          {/* Future elements like Theme Toggle or User Profile can go here */}
+          <ThemeToggle />
         </div>
       </div>
     </header>
