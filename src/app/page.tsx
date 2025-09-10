@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Rocket, BrainCircuit, TestTube } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -37,16 +38,18 @@ export default function Home() {
 
       <section className="w-full py-12 md:py-24 bg-muted/40 rounded-lg">
         <div className="container px-4 md:px-6">
-          <h2 className="text-3xl font-headline font-bold tracking-tighter mb-8 sm:text-4xl">
+          <h2 className="text-3xl font-headline font-bold tracking-tighter mb-12 sm:text-4xl">
             Explore Our Core Features
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-12">
             <FeatureCard
               icon={<Rocket className="h-10 w-10 text-primary" />}
               title="Machine Learning Lab"
               description="Upload your data to train, test, and download regression and classification models. Get model recommendations tailored to your dataset."
               link="/ml"
               linkText="Explore ML Tools"
+              imageUrl="https://picsum.photos/seed/ml-lab/600/400"
+              imageHint="data analysis"
             />
             <FeatureCard
               icon={<TestTube className="h-10 w-10 text-primary" />}
@@ -54,6 +57,8 @@ export default function Home() {
               description="Visualize complex physics equations. Use predefined models or input your own custom equations and variables to see concepts in action."
               link="/simulation"
               linkText="Run a Simulation"
+              imageUrl="https://picsum.photos/seed/simulation/600/400"
+              imageHint="science experiment"
             />
             <FeatureCard
               icon={<BrainCircuit className="h-10 w-10 text-primary" />}
@@ -61,6 +66,8 @@ export default function Home() {
               description="Your personal AI assistant for physics. Get explanations for complex topics and help with your coursework. (Coming Soon!)"
               link="/ai"
               linkText="Meet the Tutor"
+              imageUrl="https://picsum.photos/seed/ai-tutor/600/400"
+              imageHint="robot thinking"
             />
           </div>
         </div>
@@ -69,19 +76,24 @@ export default function Home() {
   );
 }
 
-function FeatureCard({ icon, title, description, link, linkText }: { icon: React.ReactNode, title: string, description: string, link: string, linkText: string }) {
+function FeatureCard({ icon, title, description, link, linkText, imageUrl, imageHint }: { icon: React.ReactNode, title: string, description: string, link: string, linkText: string, imageUrl: string, imageHint: string }) {
   return (
-    <Card className="transform hover:scale-105 transition-transform duration-300 ease-in-out shadow-lg hover:shadow-primary/20">
-      <CardHeader className="items-center">
-        {icon}
-        <CardTitle>{title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <CardDescription>{description}</CardDescription>
-        <Button variant="link" asChild className="mt-4 text-primary">
-          <Link href={link}>{linkText}</Link>
-        </Button>
-      </CardContent>
+    <Card className="w-full max-w-4xl mx-auto overflow-hidden shadow-lg hover:shadow-primary/20 transition-all duration-300">
+        <div className="grid md:grid-cols-2">
+            <div className="relative h-64 md:h-auto">
+                <Image src={imageUrl} alt={title} layout="fill" objectFit="cover" data-ai-hint={imageHint} />
+            </div>
+            <div className="flex flex-col justify-center p-8 text-left">
+                <div className="flex items-center gap-4 mb-4">
+                    {icon}
+                    <CardTitle className="text-3xl">{title}</CardTitle>
+                </div>
+                <CardDescription className="mb-6 text-base">{description}</CardDescription>
+                <Button variant="link" asChild className="mt-auto text-primary p-0 justify-start">
+                    <Link href={link}>{linkText} &rarr;</Link>
+                </Button>
+            </div>
+        </div>
     </Card>
   );
 }
