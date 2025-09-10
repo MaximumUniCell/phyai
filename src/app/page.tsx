@@ -48,7 +48,7 @@ export default function Home() {
               description="Upload your data to train, test, and download regression and classification models. Get model recommendations tailored to your dataset."
               link="/ml"
               linkText="Explore ML Tools"
-              imageUrl="https://picsum.photos/seed/ml-lab/600/400"
+              imageUrl="https://picsum.photos/seed/data-science/600/400"
               imageHint="data analysis"
             />
             <FeatureCard
@@ -57,7 +57,7 @@ export default function Home() {
               description="Visualize complex physics equations. Use predefined models or input your own custom equations and variables to see concepts in action."
               link="/simulation"
               linkText="Run a Simulation"
-              imageUrl="https://picsum.photos/seed/simulation/600/400"
+              imageUrl="https://picsum.photos/seed/physics-atoms/600/400"
               imageHint="science experiment"
             />
             <FeatureCard
@@ -66,7 +66,7 @@ export default function Home() {
               description="Your personal AI assistant for physics. Get explanations for complex topics and help with your coursework. (Coming Soon!)"
               link="/ai"
               linkText="Meet the Tutor"
-              imageUrl="https://picsum.photos/seed/ai-tutor/600/400"
+              imageUrl="https://picsum.photos/seed/artificial-intelligence/600/400"
               imageHint="robot thinking"
             />
           </div>
